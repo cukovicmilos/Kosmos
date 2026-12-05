@@ -249,6 +249,40 @@ class DualReminderTests(unittest.TestCase):
             ("Lek", datetime(2026, 11, 1, 21, 0)),
         ])
 
+    def test_two_digit_hours_make_two_reminders(self):
+        self.assertEqual(dual("Kafa 11 12"), [
+            ("Kafa", datetime(2026, 10, 31, 11, 0)),
+            ("Kafa", datetime(2026, 10, 31, 12, 0)),
+        ])
+
+    def test_two_digit_hour_with_leading_zero(self):
+        # 09:00 has passed -> tomorrow; 11:00 must come after it
+        self.assertEqual(dual("Kafa 09 11"), [
+            ("Kafa", datetime(2026, 11, 1, 9, 0)),
+            ("Kafa", datetime(2026, 11, 1, 11, 0)),
+        ])
+
+    def test_military_times_make_two_reminders(self):
+        self.assertEqual(dual("Kafa 1005 1130"), [
+            ("Kafa", datetime(2026, 10, 31, 10, 5)),
+            ("Kafa", datetime(2026, 10, 31, 11, 30)),
+        ])
+
+    def test_two_digit_hour_with_date(self):
+        self.assertEqual(dual("Sastanak 25.12. 10 11"), [
+            ("Sastanak", datetime(2026, 12, 25, 10, 0)),
+            ("Sastanak", datetime(2026, 12, 25, 11, 0)),
+        ])
+
+    def test_single_digit_hour_is_not_a_dual_start(self):
+        self.assertEqual(dual("Kafa 9 11"), [
+            ("Kafa 9", datetime(2026, 10, 31, 11, 0)),
+        ])
+
+    def test_two_digit_hour_alone_is_single(self):
+        self.assertEqual(single("Kafa 10"),
+                         ("Kafa", datetime(2026, 11, 1, 10, 0)))
+
     def test_single_time_is_not_dual(self):
         self.assertEqual(dual("Kafa sutra 14:00"),
                          [("Kafa", datetime(2026, 11, 1, 14, 0))])

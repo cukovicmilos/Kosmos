@@ -5,7 +5,7 @@ Parses natural language time expressions in Serbian and English.
 Supported formats:
 - Days: sutra/tomorrow, prekosutra/dat, pon-ned/mon-sun, next/sl + day (next week)
 - Dates: DD.MM.YYYY., DD.MM.YYYY, DD.MM., DD.MM, DD/MM/YYYY, DD/MM
-- Times: HH:MM, H, HAM/PM, HHMM military time
+- Times: HH:MM, HH (dve cifre, npr. 09 ili 10 = puni sat), H, HAM/PM, HHMM military time (1005 = 10:05)
 
 Rules:
 1. Time must be at the end of the message
@@ -13,6 +13,8 @@ Rules:
 3. Weekdays always mean next occurrence
 4. Dates without year assume current year (or next year if date has passed)
 5. Two time specs at the end create two reminders with the same text
+   ("Kafa 10 11" = 10:00 i 11:00). Prvi termin mora biti nedvosmislen:
+   HH:MM, HHMM, HAM/PM ili dvocifreni sat (09, 10)
 6. A second time without a day is scheduled after the first
    (21:00 6:00 in the evening = tonight and tomorrow morning)
 """
@@ -146,10 +148,12 @@ def parse_time_string(time_str: str) -> Optional[Tuple[int, int]]:
     - 21:30 (HH:MM)
     - 8 (H - assumes :00)
     - 17 (HH - assumes :00)
+    - 09, 10 (two-digit hour without minutes - assumes :00)
     - 7am, 7AM (AM/PM format)
     - 6 AM (with space)
     - 2100 (military time - HHMM)
     - 0700 (military time with leading zero)
+    - 1005 (military time - 10:05)
 
     Args:
         time_str: Time string to parse
@@ -427,7 +431,7 @@ def _time_token_unambiguous(token: str) -> bool:
         return False
     if ":" in lower or lower.endswith("am") or lower.endswith("pm"):
         return True
-    return bool(re.fullmatch(r"\d{4}", lower))
+    return bool(re.fullmatch(r"\d{2}|\d{4}", lower))
 
 
 def _day_prefixed_spec(

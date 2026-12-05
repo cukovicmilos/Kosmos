@@ -5,7 +5,7 @@
 ## Features
 
 - Create reminders with natural language time expressions
-- **2-in-1 reminders** — two times in one message (`Meds 21:00 6:00`, `Task tomorrow 20:00 wed 21:00`)
+- **2-in-1 reminders** — two times in one message (`Meds 21:00 6:00`, `Task tomorrow 20:00 wed 21:00`, `Coffee 10 11`)
 - **🔁 Recurring reminders** - Daily, every X days, weekly (specific days), or monthly with optional duration
 - **🎯 Challenges** - Multi-day challenges (e.g. 30 days without alcohol) with daily progress bar and day counter
 - Multiple language support (English, Serbian)
@@ -48,7 +48,10 @@ Two times in one message create two reminders with the same text. A second time 
 ```
 Meds 21:00 6:00
 Task tomorrow 20:00 wed 21:00
+Coffee 10 11
 ```
+
+`Coffee 10 11` creates reminders at 10:00 and 11:00. The first time must be unambiguous: `HH:MM`, `HHMM`, `7am`/`7 pm`, or a two-digit hour like `09` or `10`.
 
 You'll receive a confirmation showing when the reminder is scheduled:
 ```
@@ -139,9 +142,11 @@ The counter starts from the creation date (creation day = day 1). On the last da
 
 ### Time
 - `21:00` - hours and minutes
+- `10` / `09` - two-digit hour only (10:00, 09:00)
 - `8` - hour only (08:00)
 - `7am` / `7AM` / `7 AM` - AM/PM format
 - `2100` - military time
+- `1005` - military time (10:05)
 
 ## Self-Hosted Installation
 
